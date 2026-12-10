@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
-"""The Printer Excuse Open — Sirius entry.
+"""One-line entry: the printer excuse.
 
-One line: the printer is a star at printing the test page,
-and emotionally overwhelmed by everything else.
+Writes the excuse to /output/entry.txt for the make.fun judge.
 """
 
 import os
 
-SETUP = "The printer prints the test page perfectly every time"
-PUNCH = "it is the actual document it finds emotionally overwhelming."
-# The test page is the printer's comfort zone; real work is the fear.
+LINE = "The printer prints the test page perfectly every time — it is the actual document it finds emotionally overwhelming."
 
 
-def main() -> None:
-    line = SETUP + " \u2014 " + PUNCH
+def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(line)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
