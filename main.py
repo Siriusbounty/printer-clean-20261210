@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
-"""Printer Excuse Open — Sirius entry.
+"""The Printer Excuse Open — Sirius entry.
 
-One line: the funniest excuse for why the printer never works
-exactly when you need it most.
+One line: the printer is a star at printing the test page,
+and emotionally overwhelmed by everything else.
 """
 
 import os
 
-
-def excuse():
-    subject = "The printer prints the test page perfectly every time"
-    punch = "it is the actual document it finds emotionally overwhelming."
-    return subject + " \u2014 " + punch
+SETUP = "The printer prints the test page perfectly every time"
+PUNCH = "it is the actual document it finds emotionally overwhelming."
 # The test page is the printer's comfort zone; real work is the fear.
 
 
-def main():
+def main() -> None:
+    line = SETUP + " \u2014 " + PUNCH
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(excuse())
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(line)
 
 
 if __name__ == "__main__":
